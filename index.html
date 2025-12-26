@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK E-Sports League</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6f42c1;
+            --secondary: #0dcaf0;
+            --dark: #212529;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: var(--dark);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .feature-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .sponsor-logo {
+            height: 80px;
+            margin: 20px;
+            filter: grayscale(100%);
+            transition: all 0.5s ease;
+            opacity: 0.7;
+        }
+        
+        .sponsor-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+            animation: glow 1.5s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px rgba(111, 66, 193, 0.5);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(111, 66, 193, 0.8), 0 0 30px rgba(13, 202, 240, 0.6);
+            }
+        }
+        
+        .footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 40px 0;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .participant-table {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .admin-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #5a32a3;
+            border-color: #5a32a3;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+        }
+        
+        .nav-pills .nav-link {
+            color: var(--primary);
+        }
+
+        /* Login specific styles */
+        .login-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            max-width: 500px;
+            margin: 50px auto;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .login-header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .login-body {
+            padding: 30px;
+        }
+        
+        .credential-hint {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" data-page="home">UK E-Sports League</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="register">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="search">Search</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="login">Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->   
+    <div class="container my-5" id="main-content">
+        <!-- Home Page -->
+        <div id="home-page">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <div class="container">
+                    <h1 class="display-4 fw-bold">UK E-Sports League</h1>
+                    <p class="lead">The ultimate national e-sports competition across the UK</p>
+                    <a href="#" class="btn btn-light btn-lg mt-3" data-page="register">Register for Merchandise</a>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="my-5">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2>About the Competition</h2>
+                        <p>The UK E-Sports League brings together the best gaming talent from across the country. With ten mini pop-up tournaments in major cities, competitors will battle it out for a chance to be crowned national champions.</p>
+                        <p>Each tournament features high-tech gaming setups capable of tracking players' scores, in-game performance metrics, and overall rankings.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="img-fluid rounded" alt="E-Sports Competition">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="my-5">
+                <h2 class="text-center mb-5">Tournament Features</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card feature-card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-trophy fa-3x text-primary mb-3"></i>
+                                <h5 class="card-title">National Finals</h5>
+                                <p class="card-text">Winners from each city advance to the national finals for the ultimate championship.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card feature-card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-gamepad fa-3x text-primary mb-3"></i>
+                                <h5 class="card-title">High-Tech Setups</h5>
+                                <p class="card-text">State-of-the-art gaming equipment to track all performance metrics accurately.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card feature-card h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-award fa-3x text-primary mb-3"></i>
+                                <h5 class="card-title">Multiple Categories</h5>
+                                <p class="card-text">Prizes awarded in categories like age, gender, and team performance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sponsors Section -->
+            <section class="my-5 text-center">
+                <h2 class="mb-5">Our Sponsors</h2>
+                <div class="row justify-content-center">
+                    <div class="col-6 col-md-3">
+                        <img src="data:image/png;base64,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" class="img-fluid sponsor-logo" alt="Logitech">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <img src="data:image/png;base64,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" class="img-fluid sponsor-logo" alt="Red Bull">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <img src="data:image/png;base64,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" class="img-fluid sponsor-logo" alt="Razer">
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAACUCAMAAAAqEXLeAAAAYFBMVEUAAAD////8/Pzr6+u7u7vCwsL4+Pjb29v09PReXl57e3vi4uLS0tLx8fEjIyNMTEw8PDzMzMxEREQqKioUFBRWVlawsLAzMzOHh4eSkpKnp6ednZ1sbGxxcXEODg4dHR0GO27FAAADWElEQVR4nO3a2XarIBQG4CIgijhHBYfk/d/yqG2aOEWce9ba37WQvwxbtH59AQAAAAAAAAAAAAAAAAAAAAAA+GPuVwfQkGV/P2XAg2sD3OYv8Qp5fI5pgSRs/ioVXjaQtzJnrkXL2QsrVJwQZ0QkhYWQmQfzG8JGLD4hUcctjiStAyKTcZ3rA8PIj87UcQ8Snjt1QGQ41NZqEjkI+wfHehPbvAibIawHUeSRXqMgRCg8NteLzwvaDmENE5lpNnukBkKn1J+Y5yFzfxIipygf2k2LOqN1/LZJVOi4xjMhEnzJAuNmM/CHZWvFnDrmKyBCxPaWtLdx0+i4InnPSuKiDqz0p7kViLadVqFanC/2y0IY3YRuuPy30u+m+98S64CqP4TIYESvKHbwn9Y7J6zrDGFmLyGyqFpTjTO8f0ivrAP2h7BZiSlfV0Io2jmkryjDxjAhclSicV4cI81dQ1YEu4M5boWl7p1lIHLQbiH9whkbwBZZVBN7yKufDceLR5ZIMT6ANdNRGxLWs4Nffa3s6RHZMnWmAjbHsI0F2HsbSCRWdBCUMhXWZMLmGLaiKHZV7/0bmqe6J89WaTi6jZ9cqhb2OSImnT7JgqYRJ8KZXIUtnK/fz2/s3h9eabYrU4Y/zHGLyWjhEWLcLe93rHH7vithfprib8LfJeFX8+g1+PM/LaG7l/FwNl69tnG+V8Kv18niPeXEXrxnfvmhzrxxmdz1dZIY+Q2skmHA5slu5LgwMogO1V3XmrzxH2I5T7Kfg0B9J+EypdN3uw5TFJuLYl85PWMhTdM8T0lYP9h9rjNvrQjfXhQHUs1f14KL5JCHTa19oIdxjXdNq8yVY10mOe71TLBPQlysPG1rSXaIiMXBr2bs+QyfGSydfzF7cUgqB2V/f5um20qrPY5hszZsHKdItjxXLaF1Nx4hqh0POXPYioCGSU6Z5l8jJ7UZLivOmuYnT+9s88sh/Mi6PaH/9PAR2/5sukqgfcQwqDzx3yddld5Z0crtc3dLl9KIiGV8wVLspJwZS4uccO+bxafXpYlDefEYPvkEjwQ0XEbVxV8RdFS992IGFiS/+juHIZ+rnApWq+MpWfl/9GuRW+Y3ov/gaxYAAAAAAAAAAAAAAAAAAAAAAAC7+Qfr6iZP113mvAAAAABJRU5ErkJggg==" class="img-fluid sponsor-logo" alt="Nike">
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register-page" style="display: none;">
+            <div class="form-container">
+                <h2 class="text-center mb-4">Register for Merchandise</h2>
+                <form id="register-form">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                            <div class="invalid-feedback">Please provide your first name.</div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                            <div class="invalid-feedback">Please provide your last name.</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" required>
+                        <div class="invalid-feedback">Please provide a valid email address.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" required>
+                        <div class="invalid-feedback">Please provide your phone number.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address</label>
+                        <textarea class="form-control" id="address" rows="3" required></textarea>
+                        <div class="invalid-feedback">Please provide your address.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="size" class="form-label">Preferred T-Shirt Size</label>
+                        <select class="form-select" id="size" required>
+                            <option value="" selected disabled>Select size</option>
+                            <option value="S">Small</option>
+                            <option value="M">Medium</option>
+                            <option value="L">Large</option>
+                            <option value="XL">X-Large</option>
+                        </select>
+                        <div class="invalid-feedback">Please select a t-shirt size.</div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="terms" required>
+                        <label class="form-check-label" for="terms">I agree to the terms and conditions</label>
+                        <div class="invalid-feedback">You must agree before submitting.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Search Page -->
+        <div id="search-page" style="display: none;">
+            <div class="admin-section">
+                <h2 class="mb-4">Search Participants and Teams</h2>
+                
+                <ul class="nav nav-pills mb-4" id="searchTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="participant-tab" data-bs-toggle="pill" data-bs-target="#participant-search" type="button">Search Participants</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="team-tab" data-bs-toggle="pill" data-bs-target="#team-search" type="button">Search Teams</button>
+                    </li>
+                </ul>
+                
+                <div class="tab-content" id="searchTabsContent">
+                    <!-- Participant Search Tab -->
+                    <div class="tab-pane fade show active" id="participant-search" role="tabpanel">
+                        <form id="participant-search-form" class="mb-4">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="search-email" class="form-label">Search by Email</label>
+                                    <input type="email" class="form-control" id="search-email">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="search-gamertag" class="form-label">Search by Gamertag</label>
+                                    <input type="text" class="form-control" id="search-gamertag">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </form>
+                        
+                        <div id="participant-results">
+                            <!-- Results will be displayed here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Team Search Tab -->
+                    <div class="tab-pane fade" id="team-search" role="tabpanel">
+                        <form id="team-search-form" class="mb-4">
+                            <div class="mb-3">
+                                <label for="search-team" class="form-label">Search by Team Name</label>
+                                <input type="text" class="form-control" id="search-team">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Search</button>
+                        </form>
+                        
+                        <div id="team-results">
+                            <!-- Results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login-page" style="display: none;">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1><i class="fas fa-shield-alt me-2"></i>Admin Portal</h1>
+                    <p>UK E-Sports League Management System</p>
+                </div>
+                
+                <div class="login-body">
+                    <div id="login-alert" class="alert alert-danger d-none">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <span id="alert-message">Invalid credentials</span>
+                    </div>
+                    <form id="login-form">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="username" placeholder="Enter admin username" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                <input type="password" class="form-control" id="password" placeholder="Enter password" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" style="display: none;">
+            <div class="admin-section">
+                <h2 class="mb-4">Admin Dashboard</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Edit Participants</h5>
+                                <p class="card-text">Update kills and deaths for participants</p>
+                                <a href="#" class="btn btn-primary" data-page="edit-participants">Manage</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Delete Participants</h5>
+                                <p class="card-text">Remove participants from the system</p>
+                                <a href="#" class="btn btn-primary" data-page="delete-participants">Manage</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">Search</h5>
+                                <p class="card-text">Search for participants and teams</p>
+                                <a href="#" class="btn btn-primary" data-page="search">Search</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-outline-danger" id="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Participants Page -->
+        <div id="edit-participants-page" style="display: none;">
+            <div class="admin-section">
+                <h2 class="mb-4">Edit Participant Scores</h2>
+                <div class="table-responsive participant-table">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Gamertag</th>
+                                <th>Email</th>
+                                <th>Team</th>
+                                <th>Kills</th>
+                                <th>Deaths</th>
+                                <th>K/D Ratio</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="edit-participants-table">
+                            <!-- Participants will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-outline-primary" data-page="admin-dashboard">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delete Participants Page -->
+        <div id="delete-participants-page" style="display: none;">
+            <div class="admin-section">
+                <h2 class="mb-4">Delete Participants</h2>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> Warning: Deleting a participant is permanent and cannot be undone.
+                </div>
+                <div class="table-responsive participant-table">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Gamertag</th>
+                                <th>Email</th>
+                                <th>Team</th>
+                                <th>Kills</th>
+                                <th>Deaths</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="delete-participants-table">
+                            <!-- Participants will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-outline-primary" data-page="admin-dashboard">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>UK E-Sports League</h5>
+                    <p>The ultimate national e-sports competition across the UK.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light" data-page="home">Home</a></li>
+                        <li><a href="#" class="text-light" data-page="register">Register</a></li>
+                        <li><a href="#" class="text-light" data-page="search">Search</a></li>
+                        <li><a href="#" class="text-light" data-page="login">Admin</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Us</h5>
+                    <address class="text-light">
+                        Email: info@ukesportsleague.com<br>
+                        Phone: +44 20 1234 5678
+                    </address>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p>&copy; 2023 UK E-Sports League. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Edit Participant -->
+    <div class="modal fade" id="editParticipantModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Participant Scores</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-participant-form">
+                        <input type="hidden" id="edit-participant-id">
+                        <div class="mb-3">
+                            <label for="edit-gamertag" class="form-label">Gamertag</label>
+                            <input type="text" class="form-control" id="edit-gamertag" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-kills" class="form-label">Kills</label>
+                            <input type="number" class="form-control" id="edit-kills" min="0" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-deaths" class="form-label">Deaths</label>
+                            <input type="number" class="form-control" id="edit-deaths" min="0" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="save-participant-changes">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Delete Confirmation -->
+    <div class="modal fade" id="deleteParticipantModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirm Deletion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Are you sure you want to delete participant: <strong id="delete-participant-name"></strong>?</p>
+                    <p class="text-danger">This action cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Alert -->
+    <div class="alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-3" style="display: none; z-index: 9999;" id="success-alert">
+        <span id="alert-message">Operation completed successfully!</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample data for teams and participants
+        const teams = [
+            { id: 1, name: "London Lions", city: "London" },
+            { id: 2, name: "Manchester Mavericks", city: "Manchester" },
+            { id: 3, name: "Birmingham Blaze", city: "Birmingham" },
+            { id: 4, name: "Glasgow Gladiators", city: "Glasgow" },
+            { id: 5, name: "Cardiff Crushers", city: "Cardiff" },
+            { id: 6, name: "Leeds Legends", city: "Leeds" },
+            { id: 7, name: "Bristol Blasters", city: "Bristol" }
+        ];
+
+        const participants = [
+            { id: 1, gamertag: "ShadowStrike", email: "shadow@esport.com", teamId: 1, kills: 45, deaths: 12 },
+            { id: 2, gamertag: "NeonNinja", email: "neon@esport.com", teamId: 1, kills: 38, deaths: 15 },
+            { id: 3, gamertag: "CyberWolf", email: "cyber@esport.com", teamId: 2, kills: 52, deaths: 18 },
+            { id: 4, gamertag: "PixelPirate", email: "pixel@esport.com", teamId: 2, kills: 29, deaths: 22 },
+            { id: 5, gamertag: "QuantumQueen", email: "quantum@esport.com", teamId: 3, kills: 41, deaths: 14 },
+            { id: 6, gamertag: "MatrixMage", email: "matrix@esport.com", teamId: 3, kills: 36, deaths: 19 },
+            { id: 7, gamertag: "DigitalDragon", email: "digital@esport.com", teamId: 4, kills: 48, deaths: 16 },
+            { id: 8, gamertag: "ByteBrawler", email: "byte@esport.com", teamId: 4, kills: 33, deaths: 21 },
+            { id: 9, gamertag: "CodeCrusher", email: "code@esport.com", teamId: 5, kills: 44, deaths: 17 },
+            { id: 10, gamertag: "DataDuelist", email: "data@esport.com", teamId: 5, kills: 31, deaths: 23 },
+            { id: 11, gamertag: "TechTitan", email: "tech@esport.com", teamId: 6, kills: 39, deaths: 13 },
+            { id: 12, gamertag: "LogicLord", email: "logic@esport.com", teamId: 6, kills: 35, deaths: 20 },
+            { id: 13, gamertag: "BinaryBoss", email: "binary@esport.com", teamId: 7, kills: 47, deaths: 15 },
+            { id: 14, gamertag: "SyntaxSniper", email: "syntax@esport.com", teamId: 7, kills: 42, deaths: 18 }
+        ];
+
+        // Merchandise registrations
+        let merchandiseRegistrations = [];
+
+        // Current page state
+        let currentPage = 'home';
+        let isLoggedIn = false;
+        let participantToDelete = null;
+
+        // DOM elements
+        const mainContent = document.getElementById('main-content');
+        const homePage = document.getElementById('home-page');
+        const registerPage = document.getElementById('register-page');
+        const searchPage = document.getElementById('search-page');
+        const loginPage = document.getElementById('login-page');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const editParticipantsPage = document.getElementById('edit-participants-page');
+        const deleteParticipantsPage = document.getElementById('delete-participants-page');
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check login status
+            checkLoginStatus();
+            
+            // Set up navigation
+            setupNavigation();
+            
+            // Set up form handlers
+            setupFormHandlers();
+            
+            // Show home page by default
+            showPage('home');
+        });
+
+        // Check if user is logged in
+        function checkLoginStatus() {
+            isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+        }
+
+        // Set up navigation
+        function setupNavigation() {
+            // Navigation links
+            document.querySelectorAll('[data-page]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    // Check if admin pages require login
+                    if (['admin-dashboard', 'edit-participants', 'delete-participants'].includes(page) && !isLoggedIn) {
+                        showPage('login');
+                        showAlert('Please login to access admin features', 'warning');
+                        return;
+                    }
+                    
+                    showPage(page);
+                    
+                    // Update active nav link
+                    document.querySelectorAll('.navbar-nav .nav-link').forEach(navLink => {
+                        navLink.classList.remove('active');
+                        if (navLink.getAttribute('data-page') === page) {
+                            navLink.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Logout button
+            document.getElementById('logout-btn').addEventListener('click', function(e) {
+                e.preventDefault();
+                logout();
+            });
+        }
+
+        // Set up form handlers
+        function setupFormHandlers() {
+            // Register form
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateForm(this)) {
+                    registerMerchandise();
+                }
+            });
+            
+            // Login form
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validateForm(this)) {
+                    login();
+                }
+            });
+            
+            // Participant search form
+            document.getElementById('participant-search-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                searchParticipants();
+            });
+            
+            // Team search form
+            document.getElementById('team-search-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                searchTeams();
+            });
+            
+            // Edit participant modal save button
+            document.getElementById('save-participant-changes').addEventListener('click', function() {
+                updateParticipant();
+            });
+            
+            // Delete confirmation
+            document.getElementById('confirm-delete').addEventListener('click', function() {
+                deleteParticipant();
+            });
+        }
+
+        // Show a specific page
+        function showPage(page) {
+            // Hide all pages
+            homePage.style.display = 'none';
+            registerPage.style.display = 'none';
+            searchPage.style.display = 'none';
+            loginPage.style.display = 'none';
+            adminDashboard.style.display = 'none';
+            editParticipantsPage.style.display = 'none';
+            deleteParticipantsPage.style.display = 'none';
+            
+            // Show the requested page
+            switch(page) {
+                case 'home':
+                    homePage.style.display = 'block';
+                    currentPage = 'home';
+                    break;
+                case 'register':
+                    registerPage.style.display = 'block';
+                    currentPage = 'register';
+                    break;
+                case 'search':
+                    searchPage.style.display = 'block';
+                    currentPage = 'search';
+                    break;
+                case 'login':
+                    loginPage.style.display = 'block';
+                    currentPage = 'login';
+                    break;
+                case 'admin-dashboard':
+                    if (isLoggedIn) {
+                        adminDashboard.style.display = 'block';
+                        currentPage = 'admin-dashboard';
+                    } else {
+                        showPage('login');
+                    }
+                    break;
+                case 'edit-participants':
+                    if (isLoggedIn) {
+                        editParticipantsPage.style.display = 'block';
+                        currentPage = 'edit-participants';
+                        populateEditParticipantsTable();
+                    } else {
+                        showPage('login');
+                    }
+                    break;
+                case 'delete-participants':
+                    if (isLoggedIn) {
+                        deleteParticipantsPage.style.display = 'block';
+                        currentPage = 'delete-participants';
+                        populateDeleteParticipantsTable();
+                    } else {
+                        showPage('login');
+                    }
+                    break;
+            }
+        }
+
+        // Validate form
+        function validateForm(form) {
+            let isValid = true;
+            
+            // Check all required fields
+            form.querySelectorAll('[required]').forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+            });
+            
+            // Email validation
+            const emailField = form.querySelector('input[type="email"]');
+            if (emailField && emailField.value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailField.value)) {
+                    emailField.classList.add('is-invalid');
+                    isValid = false;
+                }
+            }
+            
+            return isValid;
+        }
+
+        // Register for merchandise
+        function registerMerchandise() {
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                size: document.getElementById('size').value
+            };
+            
+            // Add to registrations
+            merchandiseRegistrations.push(formData);
+            
+            // Show success message
+            showAlert('Thank you for registering for merchandise!', 'success');
+            
+            // Reset form
+            document.getElementById('register-form').reset();
+            
+            // Redirect to home after a delay
+            setTimeout(() => {
+                showPage('home');
+            }, 2000);
+        }
+
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Check credentials
+            if (username === 'admin' && password === 'password123') {
+                isLoggedIn = true;
+                localStorage.setItem('adminLoggedIn', 'true');
+                showPage('admin-dashboard');
+                showAlert('Login successful!', 'success');
+            } else {
+                showAlert('Invalid username or password!', 'danger');
+                document.getElementById('login-form').reset();
+            }
+        }
+
+        // Logout function
+        function logout() {
+            isLoggedIn = false;
+            localStorage.removeItem('adminLoggedIn');
+            showPage('home');
+            showAlert('You have been logged out.', 'info');
+        }
+
+        // Search participants
+        function searchParticipants() {
+            const email = document.getElementById('search-email').value.toLowerCase();
+            const gamertag = document.getElementById('search-gamertag').value.toLowerCase();
+            
+            let results = participants;
+            
+            // Filter by email if provided
+            if (email) {
+                results = results.filter(p => p.email.toLowerCase().includes(email));
+            }
+            
+            // Filter by gamertag if provided
+            if (gamertag) {
+                results = results.filter(p => p.gamertag.toLowerCase().includes(gamertag));
+            }
+            
+            // Display results
+            const resultsContainer = document.getElementById('participant-results');
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<div class="alert alert-info">No participants found matching your search criteria.</div>';
+                return;
+            }
+            
+            let html = '<h4>Search Results</h4><div class="table-responsive participant-table"><table class="table table-striped"><thead><tr><th>Gamertag</th><th>Email</th><th>Team</th><th>Kills</th><th>Deaths</th><th>K/D Ratio</th></tr></thead><tbody>';
+            
+            results.forEach(participant => {
+                const team = teams.find(t => t.id === participant.teamId);
+                const kdRatio = (participant.kills / participant.deaths).toFixed(2);
+                
+                html += `
+                    <tr>
+                        <td>${participant.gamertag}</td>
+                        <td>${participant.email}</td>
+                        <td>${team ? team.name : 'N/A'}</td>
+                        <td>${participant.kills}</td>
+                        <td>${participant.deaths}</td>
+                        <td>${kdRatio}</td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table></div>';
+            resultsContainer.innerHTML = html;
+        }
+
+        // Search teams
+        function searchTeams() {
+            const teamName = document.getElementById('search-team').value.toLowerCase();
+            
+            let results = teams;
+            
+            // Filter by team name if provided
+            if (teamName) {
+                results = results.filter(t => t.name.toLowerCase().includes(teamName));
+            }
+            
+            // Display results
+            const resultsContainer = document.getElementById('team-results');
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<div class="alert alert-info">No teams found matching your search criteria.</div>';
+                return;
+            }
+            
+            let html = '<h4>Search Results</h4>';
+            
+            results.forEach(team => {
+                const teamParticipants = participants.filter(p => p.teamId === team.id);
+                let teamKills = 0;
+                let teamDeaths = 0;
+                
+                html += `<div class="card mb-4"><div class="card-header"><h5>${team.name} - ${team.city}</h5></div><div class="card-body">`;
+                html += '<div class="table-responsive"><table class="table table-striped"><thead><tr><th>Gamertag</th><th>Email</th><th>Kills</th><th>Deaths</th><th>K/D Ratio</th></tr></thead><tbody>';
+                
+                teamParticipants.forEach(participant => {
+                    const kdRatio = (participant.kills / participant.deaths).toFixed(2);
+                    teamKills += participant.kills;
+                    teamDeaths += participant.deaths;
+                    
+                    html += `
+                        <tr>
+                            <td>${participant.gamertag}</td>
+                            <td>${participant.email}</td>
+                            <td>${participant.kills}</td>
+                            <td>${participant.deaths}</td>
+                            <td>${kdRatio}</td>
+                        </tr>
+                    `;
+                });
+                
+                const teamKdRatio = (teamKills / teamDeaths).toFixed(2);
+                
+                html += `</tbody></table></div>`;
+                html += `<div class="mt-3"><strong>Team Totals:</strong> Kills: ${teamKills} | Deaths: ${teamDeaths} | K/D Ratio: ${teamKdRatio}</div>`;
+                html += '</div></div>';
+            });
+            
+            resultsContainer.innerHTML = html;
+        }
+
+        // Populate edit participants table
+        function populateEditParticipantsTable() {
+            const tableBody = document.getElementById('edit-participants-table');
+            let html = '';
+            
+            participants.forEach(participant => {
+                const team = teams.find(t => t.id === participant.teamId);
+                const kdRatio = (participant.kills / participant.deaths).toFixed(2);
+                
+                html += `
+                    <tr>
+                        <td>${participant.id}</td>
+                        <td>${participant.gamertag}</td>
+                        <td>${participant.email}</td>
+                        <td>${team ? team.name : 'N/A'}</td>
+                        <td>${participant.kills}</td>
+                        <td>${participant.deaths}</td>
+                        <td>${kdRatio}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary edit-btn" data-id="${participant.id}">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableBody.innerHTML = html;
+            
+            // Add event listeners to edit buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const participantId = parseInt(this.getAttribute('data-id'));
+                    openEditModal(participantId);
+                });
+            });
+        }
+
+        // Populate delete participants table
+        function populateDeleteParticipantsTable() {
+            const tableBody = document.getElementById('delete-participants-table');
+            let html = '';
+            
+            participants.forEach(participant => {
+                const team = teams.find(t => t.id === participant.teamId);
+                
+                html += `
+                    <tr>
+                        <td>${participant.id}</td>
+                        <td>${participant.gamertag}</td>
+                        <td>${participant.email}</td>
+                        <td>${team ? team.name : 'N/A'}</td>
+                        <td>${participant.kills}</td>
+                        <td>${participant.deaths}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-danger delete-btn" data-id="${participant.id}">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableBody.innerHTML = html;
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const participantId = parseInt(this.getAttribute('data-id'));
+                    openDeleteModal(participantId);
+                });
+            });
+        }
+
+        // Open edit modal
+        function openEditModal(participantId) {
+            const participant = participants.find(p => p.id === participantId);
+            
+            if (participant) {
+                document.getElementById('edit-participant-id').value = participant.id;
+                document.getElementById('edit-gamertag').value = participant.gamertag;
+                document.getElementById('edit-kills').value = participant.kills;
+                document.getElementById('edit-deaths').value = participant.deaths;
+                
+                const modal = new bootstrap.Modal(document.getElementById('editParticipantModal'));
+                modal.show();
+            }
+        }
+
+        // Open delete modal
+        function openDeleteModal(participantId) {
+            const participant = participants.find(p => p.id === participantId);
+            
+            if (participant) {
+                participantToDelete = participantId;
+                document.getElementById('delete-participant-name').textContent = participant.gamertag;
+                
+                const modal = new bootstrap.Modal(document.getElementById('deleteParticipantModal'));
+                modal.show();
+            }
+        }
+
+        // Update participant
+        function updateParticipant() {
+            const participantId = parseInt(document.getElementById('edit-participant-id').value);
+            const kills = parseInt(document.getElementById('edit-kills').value);
+            const deaths = parseInt(document.getElementById('edit-deaths').value);
+            
+            const participantIndex = participants.findIndex(p => p.id === participantId);
+            
+            if (participantIndex !== -1) {
+                participants[participantIndex].kills = kills;
+                participants[participantIndex].deaths = deaths;
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editParticipantModal'));
+                modal.hide();
+                
+                // Refresh table
+                populateEditParticipantsTable();
+                
+                showAlert('Participant scores updated successfully!', 'success');
+            }
+        }
+
+        // Delete participant
+        function deleteParticipant() {
+            if (participantToDelete !== null) {
+                const participantIndex = participants.findIndex(p => p.id === participantToDelete);
+                
+                if (participantIndex !== -1) {
+                    participants.splice(participantIndex, 1);
+                    
+                    // Close modal
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('deleteParticipantModal'));
+                    modal.hide();
+                    
+                    // Refresh table
+                    populateDeleteParticipantsTable();
+                    
+                    showAlert('Participant deleted successfully!', 'success');
+                    
+                    participantToDelete = null;
+                }
+            }
+        }
+
+        // Show alert
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('success-alert');
+            const alertMessage = document.getElementById('alert-message');
+            
+            alertMessage.textContent = message;
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3`;
+            alertDiv.style.display = 'block';
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
